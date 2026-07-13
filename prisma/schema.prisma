@@ -1,0 +1,286 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String    @id @default(uuid())
+  username  String    @unique
+  password  String
+  role      String    // "ADMIN" | "KARYAWAN"
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  employee     Employee?
+  activityLogs ActivityLog[]
+  auditLogs    AuditLog[]
+  @@map("users")
+}
+
+model Employee {
+  id        String    @id @default(uuid())
+  userId    String    @unique @map("user_id")
+  user      User      @relation(fields: [userId], references: [id])
+  name      String
+  phone     String?
+  routes    String?
+  isOnline  Boolean   @default(false)
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  loans               Loan[]
+  dropans             Dropan[]
+  stortings           Storting[]
+  cashTransactions    CashTransaction[]
+  submissions         EmployeeSubmission[]
+  @@map("employees")
+}
+
+model Customer {
+  id             String    @id @default(uuid())
+  nik            String    @unique
+  name           String
+  gender         String?
+  address        String?
+  phone          String?
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  deletedAt      DateTime? @map("deleted_at")
+
+  documents      CustomerDocument[]
+  loans          Loan[]
+  savings        Saving?
+  @@map("customers")
+}
+
+model CustomerDocument {
+  id          String    @id @default(uuid())
+  customerId  String    @map("customer_id")
+  customer    Customer  @relation(fields: [customerId], references: [id])
+  fileId      String    @map("file_id")
+  file        File      @relation(fields: [fileId], references: [id])
+  type        String    // 'KTP', 'RUMAH'
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("customer_documents")
+}
+
+model Loan {
+  id               String    @id @default(uuid())
+  customerId       String    @map("customer_id")
+  customer         Customer  @relation(fields: [customerId], references: [id])
+  employeeId       String?   @map("employee_id")
+  employee         Employee? @relation(fields: [employeeId], references: [id])
+  amount           Float
+  interestRate     Float
+  tenor            Int
+  status           String    // "LANCAR", "LUNAS", "MACET"
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  deletedAt        DateTime? @map("deleted_at")
+
+  installments     LoanInstallment[]
+  dropan           Dropan?
+  @@map("loans")
+}
+
+model LoanInstallment {
+  id               String    @id @default(uuid())
+  loanId           String    @map("loan_id")
+  loan             Loan      @relation(fields: [loanId], references: [id])
+  amountDue        Float
+  dueDate          DateTime
+  status           String    // "UNPAID", "PAID"
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  deletedAt        DateTime? @map("deleted_at")
+
+  storting         Storting?
+  @@map("loan_installments")
+}
+
+model PaymentMethod {
+  id          String    @id @default(uuid())
+  name        String    // "TUNAI", "TRANSFER"
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  payments    Payment[]
+  @@map("payment_methods")
+}
+
+model Payment {
+  id               String    @id @default(uuid())
+  paymentMethodId  String    @map("payment_method_id")
+  paymentMethod    PaymentMethod @relation(fields: [paymentMethodId], references: [id])
+  amount           Float
+  status           String    // "PENDING", "COMPLETED"
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  deletedAt        DateTime? @map("deleted_at")
+
+  storting         Storting?
+  dropan           Dropan?
+  @@map("payments")
+}
+
+model Saving {
+  id          String    @id @default(uuid())
+  customerId  String    @unique @map("customer_id")
+  customer    Customer  @relation(fields: [customerId], references: [id])
+  balance     Float     @default(0)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  transactions SavingTransaction[]
+  @@map("savings")
+}
+
+model SavingTransaction {
+  id          String    @id @default(uuid())
+  savingId    String    @map("saving_id")
+  saving      Saving    @relation(fields: [savingId], references: [id])
+  amount      Float
+  type        String    // "DEPOSIT", "WITHDRAWAL"
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("saving_transactions")
+}
+
+model Dropan {
+  id          String    @id @default(uuid())
+  loanId      String    @unique @map("loan_id")
+  loan        Loan      @relation(fields: [loanId], references: [id])
+  employeeId  String    @map("employee_id")
+  employee    Employee  @relation(fields: [employeeId], references: [id])
+  paymentId   String    @unique @map("payment_id")
+  payment     Payment   @relation(fields: [paymentId], references: [id])
+  adminFee    Float     @default(0)
+  savingCut   Float     @default(0)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("dropans")
+}
+
+model Storting {
+  id                String    @id @default(uuid())
+  installmentId     String?   @unique @map("installment_id")
+  installment       LoanInstallment? @relation(fields: [installmentId], references: [id])
+  employeeId        String    @map("employee_id")
+  employee          Employee  @relation(fields: [employeeId], references: [id])
+  paymentId         String    @unique @map("payment_id")
+  payment           Payment   @relation(fields: [paymentId], references: [id])
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  deletedAt         DateTime? @map("deleted_at")
+  @@map("stortings")
+}
+
+model CashTransaction {
+  id          String    @id @default(uuid())
+  employeeId  String    @map("employee_id")
+  employee    Employee  @relation(fields: [employeeId], references: [id])
+  amount      Float
+  type        String    // "KASBON_OUT", "KASBON_IN"
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("cash_transactions")
+}
+
+model DailyReport {
+  id          String    @id @default(uuid())
+  reportDate  DateTime  @unique @map("report_date")
+  totalCashIn Float
+  totalCashOut Float
+  status      String    // "OPEN", "CLOSED"
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("daily_reports")
+}
+
+model EmployeeSubmission {
+  id          String    @id @default(uuid())
+  employeeId  String    @map("employee_id")
+  employee    Employee  @relation(fields: [employeeId], references: [id])
+  amount      Float
+  status      String    // "PENDING", "APPROVED", "REJECTED"
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("employee_submissions")
+}
+
+model Notification {
+  id          String    @id @default(uuid())
+  title       String
+  body        String
+  userId      String?   @map("user_id") // Jika null berarti broadcast
+  isRead      Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("notifications")
+}
+
+model File {
+  id          String    @id @default(uuid())
+  url         String
+  mimeType    String?
+  size        Int?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  customerDocuments CustomerDocument[]
+  @@map("files")
+}
+
+model ActivityLog {
+  id          String    @id @default(uuid())
+  userId      String?   @map("user_id")
+  user        User?     @relation(fields: [userId], references: [id])
+  action      String
+  ipAddress   String?
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("activity_logs")
+}
+
+model AuditLog {
+  id          String    @id @default(uuid())
+  userId      String?   @map("user_id")
+  user        User?     @relation(fields: [userId], references: [id])
+  tableName   String
+  recordId    String
+  action      String    // CREATE, UPDATE, DELETE
+  oldValues   String?   // JSON
+  newValues   String?   // JSON
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("audit_logs")
+}
+
+model Setting {
+  id          String    @id @default(uuid())
+  key         String    @unique
+  value       String
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+  @@map("settings")
+}

@@ -1,0 +1,255 @@
+{
+  "karyawan": [
+    {
+      "id": "kary-1",
+      "name": "Budi Saputra",
+      "username": "budi",
+      "role": "karyawan",
+      "routes": [
+        "Gg. Kelapa",
+        "Jl. Merdeka",
+        "Gg. Kamboja"
+      ]
+    },
+    {
+      "id": "kary-2",
+      "name": "Siti Rahmawati",
+      "username": "siti",
+      "role": "karyawan",
+      "routes": [
+        "Gg. Melati",
+        "Jl. Sudirman",
+        "Jl. Diponegoro"
+      ]
+    },
+    {
+      "id": "admin-1",
+      "name": "Rian Wijaya",
+      "username": "admin",
+      "role": "admin",
+      "routes": []
+    }
+  ],
+  "nasabah": [
+    {
+      "id": "NSB-001",
+      "nama": "Ibu Aminah",
+      "alamat": "Gg. Kelapa",
+      "tipe": "M",
+      "besarPinjaman": 2000000,
+      "jumlahAngsuran": 200000,
+      "tanggalMulai": "2026-06-01",
+      "saldoAwal": 2000000,
+      "sisaSaldo": 1000000,
+      "status": "Lancar",
+      "tabungan": 150000
+    },
+    {
+      "id": "NSB-002",
+      "nama": "Bapak Joko Widodo",
+      "alamat": "Jl. Merdeka",
+      "tipe": "M",
+      "besarPinjaman": 1500000,
+      "jumlahAngsuran": 150000,
+      "tanggalMulai": "2026-06-15",
+      "saldoAwal": 1500000,
+      "sisaSaldo": 1500000,
+      "status": "Lancar",
+      "tabungan": 50000
+    },
+    {
+      "id": "NSB-003",
+      "nama": "Ibu Rahma Dewi",
+      "alamat": "Gg. Kelapa",
+      "tipe": "T",
+      "besarPinjaman": 1000000,
+      "jumlahAngsuran": 1100000,
+      "tanggalMulai": "2026-06-10",
+      "saldoAwal": 1100000,
+      "sisaSaldo": 1100000,
+      "status": "Lancar",
+      "tabungan": 100000
+    },
+    {
+      "id": "NSB-004",
+      "nama": "Bapak Edi Santoso",
+      "alamat": "Gg. Melati",
+      "tipe": "M",
+      "besarPinjaman": 3000000,
+      "jumlahAngsuran": 300000,
+      "tanggalMulai": "2026-05-01",
+      "saldoAwal": 3000000,
+      "sisaSaldo": 300000,
+      "status": "Lancar",
+      "tabungan": 250000
+    },
+    {
+      "id": "NSB-005",
+      "nama": "Ibu Kartini Lestari",
+      "alamat": "Jl. Sudirman",
+      "tipe": "T",
+      "besarPinjaman": 2000000,
+      "jumlahAngsuran": 2200000,
+      "tanggalMulai": "2026-04-10",
+      "saldoAwal": 2200000,
+      "sisaSaldo": 2200000,
+      "status": "Macet",
+      "tabungan": 80000
+    },
+    {
+      "id": "NSB-006",
+      "nama": "Ibu Megawati",
+      "alamat": "Gg. Kamboja",
+      "tipe": "M",
+      "besarPinjaman": 1000000,
+      "jumlahAngsuran": 100000,
+      "tanggalMulai": "2026-06-20",
+      "saldoAwal": 1000000,
+      "sisaSaldo": 900000,
+      "status": "Lancar",
+      "tabungan": 30000
+    },
+    {
+      "id": "NSB-007",
+      "nama": "Bapak Prabowo",
+      "alamat": "Jl. Diponegoro",
+      "tipe": "T",
+      "besarPinjaman": 5000000,
+      "jumlahAngsuran": 5500000,
+      "tanggalMulai": "2026-06-05",
+      "saldoAwal": 5500000,
+      "sisaSaldo": 5500000,
+      "status": "Lancar",
+      "tabungan": 150000
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-101",
+      "customerId": "NSB-001",
+      "customerName": "Ibu Aminah",
+      "karyawanId": "kary-1",
+      "karyawanName": "Budi Saputra",
+      "tanggal": "2026-07-06",
+      "jumlah": 200000,
+      "tipe": "storting",
+      "metode": "Tunai",
+      "status": "Approved"
+    },
+    {
+      "id": "tx-102",
+      "customerId": "NSB-004",
+      "customerName": "Bapak Edi Santoso",
+      "karyawanId": "kary-2",
+      "karyawanName": "Siti Rahmawati",
+      "tanggal": "2026-07-06",
+      "jumlah": 300000,
+      "tipe": "storting",
+      "metode": "Transfer",
+      "buktiTransfer": "https://images.unsplash.com/photo-1554415707-6e8cfc93fe23?w=400",
+      "status": "Approved"
+    },
+    {
+      "id": "tx-103",
+      "customerId": "NSB-006",
+      "customerName": "Ibu Megawati",
+      "karyawanId": "kary-1",
+      "karyawanName": "Budi Saputra",
+      "tanggal": "2026-07-07",
+      "jumlah": 100000,
+      "tipe": "storting",
+      "metode": "Tunai",
+      "status": "Approved"
+    },
+    {
+      "id": "tx-104",
+      "customerId": "NSB-001",
+      "customerName": "Ibu Aminah",
+      "karyawanId": "kary-1",
+      "karyawanName": "Budi Saputra",
+      "tanggal": "2026-07-07",
+      "jumlah": 200000,
+      "tipe": "storting",
+      "metode": "Tunai",
+      "status": "Approved"
+    },
+    {
+      "id": "tx-105",
+      "customerId": "NSB-001",
+      "customerName": "Ibu Aminah",
+      "karyawanId": "kary-1",
+      "karyawanName": "Budi Saputra",
+      "tanggal": "2026-07-08",
+      "jumlah": 200000,
+      "tipe": "storting",
+      "metode": "Tunai",
+      "status": "Approved"
+    }
+  ],
+  "dailyReports": [
+    {
+      "tanggal": "2026-07-06",
+      "jumlahNasabahM": 2,
+      "jumlahNasabahT": 0,
+      "totalDropan": 0,
+      "totalAdm": 0,
+      "totalTabungan": 20000,
+      "totalStorting": 500000,
+      "totalKasbon": 50000,
+      "penerimaanTunai": 200000,
+      "penerimaanTransfer": 300000,
+      "saldoKasLama": 10000000,
+      "saldoKasBaru": 10470000,
+      "selisih": 0,
+      "status": "Closed"
+    },
+    {
+      "tanggal": "2026-07-07",
+      "jumlahNasabahM": 2,
+      "jumlahNasabahT": 0,
+      "totalDropan": 1000000,
+      "totalAdm": 100000,
+      "totalTabungan": 50000,
+      "totalStorting": 300000,
+      "totalKasbon": 0,
+      "penerimaanTunai": 300000,
+      "penerimaanTransfer": 0,
+      "saldoKasLama": 10470000,
+      "saldoKasBaru": 9920000,
+      "selisih": 0,
+      "status": "Closed"
+    },
+    {
+      "tanggal": "2026-07-08",
+      "jumlahNasabahM": 1,
+      "jumlahNasabahT": 0,
+      "totalDropan": 0,
+      "totalAdm": 0,
+      "totalTabungan": 0,
+      "totalStorting": 200000,
+      "totalKasbon": 30000,
+      "penerimaanTunai": 200000,
+      "penerimaanTransfer": 0,
+      "saldoKasLama": 9920000,
+      "saldoKasBaru": 10090000,
+      "selisih": 0,
+      "status": "Closed"
+    },
+    {
+      "tanggal": "2026-07-10",
+      "jumlahNasabahM": 0,
+      "jumlahNasabahT": 0,
+      "totalDropan": 0,
+      "totalAdm": 0,
+      "totalTabungan": 0,
+      "totalStorting": 0,
+      "totalKasbon": 0,
+      "penerimaanTunai": 0,
+      "penerimaanTransfer": 0,
+      "saldoKasLama": 10090000,
+      "saldoKasBaru": 10090000,
+      "selisih": 0,
+      "status": "Open"
+    }
+  ]
+}

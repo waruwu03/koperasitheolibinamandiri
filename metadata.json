@@ -1,0 +1,6 @@
+{
+  "name": "Sistem Koperasi dan Pinjaman Mikro",
+  "description": "Sistem informasi manajemen keuangan koperasi dan pinjaman mikro yang mengintegrasikan aplikasi mobile petugas lapangan (Storting & Dropan) dengan Web Admin Dashboard secara real-time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
